@@ -36,9 +36,11 @@ The tracker lives in its own repository: <https://github.com/EmilioBermudez/Park
 ## How to use it
 
 1. Open the notebook `Programming_Proyect.ipynb` in [Google Colab](https://colab.research.google.com/) (upload it, or open it from GitHub).
-2. **Maps (optional):** the map tiles need a free CARTO API key. Create one at CARTO, then in Colab open *Secrets* (key icon), add a secret named `CARTO_KEY` with your key, and enable notebook access. Without the key, everything works except the map.
-3. Run the cells **in order** (Runtime → Run all). The notebook downloads the live data from LADOT and reads `perfil_bloques.csv` from this repository.
-4. At the end of the notebook, change the destination, the hour, the day type and the planned stay, and run the last cells:
+2. **Map background (optional):** it needs a free CARTO API key. Create one at CARTO, then in Colab open *Secrets* (key icon), add a secret named `CARTO_KEY` with your key, and enable notebook access. Without the key everything works except the map background.
+3. Run the cells **in order** (Runtime → Run all). The notebook downloads the live data from LADOT. The historical profile is built from the tracker data (Week 8) or read from `perfil_bloques.csv` in this repository.
+4. Go to the last section, **"Demo: try it yourself"**. A form lets you choose a place from a list, the day type and hour (or use the current time in Los Angeles), and how long you plan to stay. Press **Recommend** to see the area summary, the recommendation in text and the map.
+
+You can also call the functions directly:
 
 ```python
 # Recommendation in text
@@ -50,7 +52,7 @@ crear_mapa_completo("Crypto.com Arena", (34.0430, -118.2673), disponibles, perfi
                     minutos_estancia=120, tipo_dia="weekday", hora=18)
 ```
 
-Without `tipo_dia` and `hora`, the system uses the current day type and hour in Los Angeles.
+`tipo_dia` is `"weekday"` or `"weekend"` and `hora` is 0-23 in Los Angeles time. Without them, the system uses the current day type and hour in Los Angeles.
 
 ### Example output (Crypto.com Arena, weekday 18h, 2-hour stay)
 
@@ -84,7 +86,7 @@ The available spaces change in real time, so the exact spaces you see will diffe
 **What for:** the distance between the destination and each parking space.
 **How:** `radians`, `cos` and `sqrt` to convert coordinates to meters with a flat-plane approximation, which is accurate enough over a few hundred meters and much simpler than the Haversine formula.
 
-The project also uses `time` (waiting between refresh cycles), `datetime` and `zoneinfo` (current time in Los Angeles) and `re` (reading time limits such as "2HR"), all from the standard library.
+The project also uses `time` (waiting between refresh cycles), `datetime` and `zoneinfo` (current time in Los Angeles) and `re` (reading time limits such as "2HR"), all from the standard library. The demo form in the last section uses `ipywidgets`.
 
 ## Repository contents
 
@@ -92,7 +94,7 @@ The project also uses `time` (waiting between refresh cycles), `datetime` and `z
 |---|---|
 | `Programming_Proyect.ipynb` | The full project, week by week. |
 | `perfil_bloques.csv` | Average occupancy per block, hour and day type (13 Oct – 12 Nov 2026, blocks with at least 4 sensors). |
-| `requirements.txt` | Python libraries (`pandas`, `folium`). |
+| `requirements.txt` | Python libraries used by the notebook. |
 | `Timeline.pdf` | Final project timeline. |
 
 ## Data sources
