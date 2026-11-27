@@ -1,7 +1,7 @@
 # Smart Cities: Closest Available Parking to Your Destination (Los Angeles)
 
 **Author:** Emilio Bermudez Gomez
-**Course:** Programming, Arkansas State University Campus Querétaro (Prof. Hugo Flores)
+**Course:** Programming Fundamentals, Arkansas State University Campus Querétaro (Prof. Hugo Flores)
 
 ## What is this project?
 
