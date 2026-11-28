@@ -1,7 +1,9 @@
 # Smart Cities: Closest Available Parking to Your Destination (Los Angeles)
 
 **Author:** Emilio Bermudez Gomez
-**Course:** Programming Fundamentals, Arkansas State University Campus Querétaro (Prof. Hugo Flores)
+**Course:** Programming, Arkansas State University Campus Querétaro (Prof. Hugo Flores)
+
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/EmilioBermudez/Smart-Cities-Nearest-Available-Parking-Recommender/blob/main/Programming_Proyect.ipynb)
 
 ## What is this project?
 
@@ -35,7 +37,7 @@ The tracker lives in its own repository: <https://github.com/EmilioBermudez/Park
 
 ## How to use it
 
-1. Open the notebook `Programming_Proyect.ipynb` in [Google Colab](https://colab.research.google.com/) (upload it, or open it from GitHub).
+1. Click the **Open in Colab** badge at the top of this page, or open `Programming_Proyect.ipynb` from Colab (*File → Open notebook → GitHub*).
 2. **Map background (optional):** it needs a free CARTO API key. Create one at CARTO, then in Colab open *Secrets* (key icon), add a secret named `CARTO_KEY` with your key, and enable notebook access. Without the key everything works except the map background.
 3. Run the cells **in order** (Runtime → Run all). The notebook downloads the live data from LADOT. The historical profile is built from the tracker data (Week 8) or read from `perfil_bloques.csv` in this repository.
 4. Go to the last section, **"Demo: try it yourself"**. A form lets you choose a place from a list, the day type and hour (or use the current time in Los Angeles), and how long you plan to stay. Press **Recommend** to see the area summary, the recommendation in text and the map.
